@@ -1,0 +1,6 @@
+{
+  "name": "ZILI",
+  "description": "Create. Watch. Share. A modern dark-themed short-video social media app with AI photo and video creation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

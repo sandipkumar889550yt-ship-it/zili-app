@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public creator profile visible across ZILI feed, search, and creator pages.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the user." },
+        "displayName": { "type": "string", "description": "Creator display name." },
+        "handle": { "type": "string", "description": "Unique creator handle starting with @." },
+        "bio": { "type": "string", "description": "Short creator bio." },
+        "avatarUrl": { "type": "string", "description": "Optional remote or local avatar URI." },
+        "avatarPreset": { "type": "string", "description": "Gradient avatar preset identifier." },
+        "followersCount": { "type": "integer", "description": "Follower count." },
+        "followingCount": { "type": "integer", "description": "Following count." },
+        "totalLikes": { "type": "integer", "description": "Total likes received across videos." },
+        "totalViews": { "type": "integer", "description": "Total views across videos." },
+        "publicVisible": { "type": "boolean", "description": "Whether the profile is discoverable publicly." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "handle", "bio", "avatarUrl", "avatarPreset", "followersCount", "followingCount", "totalLikes", "totalViews", "publicVisible", "createdAt", "updatedAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Private user account, privacy, and playback preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "email": { "type": "string", "description": "User email from Google Sign-In." },
+        "privateAccount": { "type": "boolean", "description": "Whether account is set to private." },
+        "allowComments": { "type": "boolean", "description": "Allow comments on user videos." },
+        "allowShares": { "type": "boolean", "description": "Allow sharing user videos." },
+        "showLikedVideos": { "type": "boolean", "description": "Show liked videos tab on profile." },
+        "autoPlayVideos": { "type": "boolean", "description": "Auto-play videos in vertical feed." },
+        "dataSaverMode": { "type": "boolean", "description": "Reduce bandwidth usage." },
+        "pushNotifications": { "type": "boolean", "description": "Enable activity alerts." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "email", "privateAccount", "allowComments", "allowShares", "showLikedVideos", "autoPlayVideos", "dataSaverMode", "pushNotifications", "createdAt", "updatedAt"]
+    },
+    "ShortVideo": {
+      "title": "ShortVideo",
+      "description": "A 8-60 second short-form vertical video post.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string", "description": "Creator Firebase Auth UID." },
+        "creatorName": { "type": "string", "description": "Creator display name." },
+        "creatorHandle": { "type": "string", "description": "Creator handle." },
+        "creatorAvatarPreset": { "type": "string", "description": "Creator avatar preset." },
+        "caption": { "type": "string", "description": "Video caption text." },
+        "hashtags": { "type": "array", "description": "Up to 10 hashtags." },
+        "videoUrl": { "type": "string", "description": "Playable video stream or local URI." },
+        "coverPreset": { "type": "string", "description": "Cover artwork preset or local path." },
+        "musicTitle": { "type": "string", "description": "Audio track title." },
+        "durationSec": { "type": "integer", "description": "Duration in seconds (8 to 60)." },
+        "visibility": { "type": "string", "enum": ["public", "private"], "description": "Visibility status." },
+        "likesCount": { "type": "integer", "description": "Total likes." },
+        "commentsCount": { "type": "integer", "description": "Total comments." },
+        "sharesCount": { "type": "integer", "description": "Total shares." },
+        "viewsCount": { "type": "integer", "description": "Total views." },
+        "aiGenerated": { "type": "boolean", "description": "Whether created with AI Studio." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["creatorId", "creatorName", "creatorHandle", "creatorAvatarPreset", "caption", "hashtags", "videoUrl", "coverPreset", "musicTitle", "durationSec", "visibility", "likesCount", "commentsCount", "sharesCount", "viewsCount", "aiGenerated", "createdAt", "updatedAt"]
+    },
+    "VideoComment": {
+      "title": "VideoComment",
+      "description": "Comment on a short video.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string", "description": "Target video ID." },
+        "authorId": { "type": "string", "description": "Comment author UID." },
+        "authorName": { "type": "string", "description": "Author display name." },
+        "authorHandle": { "type": "string", "description": "Author handle." },
+        "authorAvatarPreset": { "type": "string", "description": "Author avatar preset." },
+        "text": { "type": "string", "description": "Comment text." },
+        "visibility": { "type": "string", "enum": ["public"], "description": "Public visibility flag." },
+        "likesCount": { "type": "integer", "description": "Comment likes." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["videoId", "authorId", "authorName", "authorHandle", "authorAvatarPreset", "text", "visibility", "likesCount", "createdAt", "updatedAt"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Directed follow relationship between follower and creator.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string", "description": "UID of the follower." },
+        "followingId": { "type": "string", "description": "ID of the followed creator." },
+        "followingName": { "type": "string", "description": "Followed creator name." },
+        "followingHandle": { "type": "string", "description": "Followed creator handle." },
+        "followingAvatarPreset": { "type": "string", "description": "Followed creator avatar preset." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["followerId", "followingId", "followingName", "followingHandle", "followingAvatarPreset", "createdAt"]
+    },
+    "VideoInteraction": {
+      "title": "VideoInteraction",
+      "description": "User-scoped liked or saved video bookmark.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "videoId": { "type": "string", "description": "Referenced video ID." },
+        "creatorId": { "type": "string", "description": "Video creator ID." },
+        "caption": { "type": "string", "description": "Video caption snapshot." },
+        "coverPreset": { "type": "string", "description": "Cover preset snapshot." },
+        "durationSec": { "type": "integer", "description": "Duration in seconds." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "videoId", "creatorId", "caption", "coverPreset", "durationSec", "createdAt"]
+    },
+    "AiCreation": {
+      "title": "AiCreation",
+      "description": "Saved AI photo or video storyboard generated via Firebase AI Logic.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner UID." },
+        "kind": { "type": "string", "enum": ["photo", "video_script"], "description": "Creation type." },
+        "prompt": { "type": "string", "description": "User prompt." },
+        "title": { "type": "string", "description": "Creation title." },
+        "hook": { "type": "string", "description": "Video hook or style summary." },
+        "scriptBody": { "type": "string", "description": "Storyboard scenes and voiceover script." },
+        "hashtags": { "type": "array", "description": "Suggested hashtags." },
+        "localImagePath": { "type": "string", "description": "Optional saved local image file path." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "kind", "prompt", "title", "hook", "scriptBody", "hashtags", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Activity notification for likes, comments, and new followers.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "description": "Recipient UID." },
+        "actorId": { "type": "string", "description": "Actor UID." },
+        "actorName": { "type": "string", "description": "Actor display name." },
+        "actorHandle": { "type": "string", "description": "Actor handle." },
+        "actorAvatarPreset": { "type": "string", "description": "Actor avatar preset." },
+        "category": { "type": "string", "enum": ["like", "comment", "follow"], "description": "Notification type." },
+        "message": { "type": "string", "description": "Activity summary." },
+        "videoId": { "type": "string", "description": "Optional related video ID." },
+        "read": { "type": "boolean", "description": "Read status." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["recipientId", "actorId", "actorName", "actorHandle", "actorAvatarPreset", "category", "message", "read", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public creator profiles."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Private user account and privacy settings."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/ShortVideo" },
+      "description": "Short-form video posts."
+    },
+    "/video_comments/{commentId}": {
+      "schema": { "$ref": "#/entities/VideoComment" },
+      "description": "Comments on videos."
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Follower/following relationships."
+    },
+    "/users/{userId}/liked_videos/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoInteraction" },
+      "description": "Videos liked by the user."
+    },
+    "/users/{userId}/saved_videos/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoInteraction" },
+      "description": "Videos saved by the user."
+    },
+    "/users/{userId}/ai_creations/{creationId}": {
+      "schema": { "$ref": "#/entities/AiCreation" },
+      "description": "AI photos and video blueprints saved by the user."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User activity notifications."
+    }
+  }
+}
