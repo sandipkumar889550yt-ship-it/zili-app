@@ -47,6 +47,19 @@ jobs:
         with:
           gradle-version: '9.3.1'
 
+      - name: Restore google-services.json
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ ! -f app/google-services.json ]; then
+            if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+              printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+            else
+              echo "::error::Missing app/google-services.json. Add your Firebase app/google-services.json contents as a GitHub Repository Secret named GOOGLE_SERVICES_JSON (Settings -> Secrets and variables -> Actions) so Google Sign-In default_web_client_id is generated."
+              exit 1
+            fi
+          fi
+
       - name: Restore debug signing keystore
         run: |
           if [ ! -f debug.keystore ]; then
