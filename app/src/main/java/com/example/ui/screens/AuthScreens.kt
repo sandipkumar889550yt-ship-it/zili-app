@@ -356,17 +356,19 @@ fun AuthScreen(
                                         credentialManager = credentialManager,
                                         onAuthSuccess = {
                                             scope.launch {
-                                                if (signUp && (displayName.isNotBlank() || handle.isNotBlank() || bio.isNotBlank())) {
-                                                    ZiliRepository(context).ensureUserProfileOnSignIn(
-                                                        preferredDisplayName = displayName.ifBlank { null },
-                                                        preferredHandle = handle.ifBlank { null },
-                                                        preferredBio = bio.ifBlank { null }
-                                                    )
-                                                }
-                                                isLoading = false
-                                                onAuthSuccess()
-                                            }
-                                        },
+val profileResult = ZiliRepository(context).ensureUserProfileOnSignIn(
+    preferredDisplayName = if (signUp) displayName.ifBlank { null } else null,
+    preferredHandle = if (signUp) handle.ifBlank { null } else null,
+    preferredBio = if (signUp) bio.ifBlank { null } else null
+)
+isLoading = false
+profileResult.onSuccess {
+    onAuthSuccess()
+}.onFailure { error ->
+    errorMessage = "Google sign-in worked, but ZILI could not save your profile: " +
+        (error.localizedMessage ?: "Please check your internet connection and try again.")
+}
+ },
                                         onAuthError = { msg ->
                                             isLoading = false
                                             errorMessage = msg
