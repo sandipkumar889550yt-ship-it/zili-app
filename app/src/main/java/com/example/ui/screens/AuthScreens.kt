@@ -368,7 +368,8 @@ profileResult.onSuccess {
     errorMessage = "Google sign-in worked, but ZILI could not save your profile: " +
         (error.localizedMessage ?: "Please check your internet connection and try again.")
 }
- },
+}
+},
                                         onAuthError = { msg ->
                                             isLoading = false
                                             errorMessage = msg
